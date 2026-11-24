@@ -1,8 +1,7 @@
 # Top-level manually curated Justfile
 
-import 'just/repo-push.just'
+import 'just/fleet-recipes.just'
 
-import 'just/fleet-clean.just'
 
 set default-list := true
 
@@ -11,9 +10,6 @@ export UV_FROZEN := "1"
 
 # Shared recipes from fleet-agents (includes ci-check for shift-left validation)
 import "just/mod.just"
-import 'just/fleet-checks.just'
-import 'just/fleet-commit.just'
-import 'just/fleet-test.just'
 
 # --- Development ---
 
