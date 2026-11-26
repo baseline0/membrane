@@ -96,7 +96,7 @@ include = ["src/malta", "src/cyprus", "src/benchmarks", "scripts", "tests"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers --durations=5"
 # tests/host needs real git on the host, so the container run (no path arguments) leaves it out. Run it with `just test-host`.
 testpaths = ["tests/unit", "tests/integration", "tests/e2e"]
 pythonpath = [".", "src"]
