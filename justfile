@@ -114,6 +114,18 @@ build-cec2017:
 check-types:
     fleet ratchet --action check
 
+# Lint and check types (standard fleet gate)
+check:
+    uv run ruff check src tests
+    fleet ratchet --action check
+
+# Synchronize virtual environment dependencies
+install:
+    uv sync --frozen --dev
+
+# Run full CI gate locally
+ci: fmt-check check test
+
 # Unit tests only (what CI and the pre-push gate run). Self-contained: depends on no other recipe.
 test-unit:
     #!/usr/bin/env bash
