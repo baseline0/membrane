@@ -13,14 +13,14 @@ import "just/mod.just"
 
 # --- Development ---
 
-# Run unit tests only (fast, safe to run frequently) with timing of slowest 5
-# Note: shared.just provides the base test-unit recipe; override here if needed
-_membrane-test-unit:
+# Run unit tests only (fast, safe to run frequently) with timing of slowest 5.
+# The CEC2017 doctest in tests/unit loads the ctypes binding, so build the tracked stub first.
+_membrane-test-unit: build-cec2017
     uv run pytest tests/unit -m unit -v --durations=5
 
-# Run integration tests (slower, tests component interactions)
-# Note: shared.just provides the base test-integration recipe; override here if needed
-_membrane-test-integration:
+# Run integration tests (slower, tests component interactions). Building the tracked stub first means the CEC2017
+# tests run instead of being skipped by their `libcec2017.so` guard; no upstream source or network is involved.
+test-integration: build-cec2017
     uv run pytest tests/integration -m integration -v --durations=5
 
 # Install the pre-commit git hook (run once per clone)
@@ -126,8 +126,9 @@ install:
 # Run full CI gate locally
 ci: fmt-check check test
 
-# Unit tests only (what CI and the pre-push gate run). Self-contained: depends on no other recipe.
-test-unit:
+# Unit tests only (what CI and the pre-push gate run). Builds the tracked CEC2017 stub first, so a fresh checkout
+# passes without a manual `just build-cec2017`; build-cec2017 fails clearly when gcc is unavailable.
+test-unit: build-cec2017
     #!/usr/bin/env bash
     set -euo pipefail
     if uv run pytest --version >/dev/null 2>&1; then
@@ -137,8 +138,8 @@ test-unit:
     echo "error: test-unit cannot run in this repo: install pytest as a dev dependency (uv add --dev pytest)" >&2
     exit 1
 
-# Run tests
-test: test-unit
+# Run tests: every gate that loads libcec2017 gets the stub built from tracked source first.
+test: test-unit test-integration
 
 # Host tests: use real git, so they run on the host, never in the git-free container.
 test-host:
