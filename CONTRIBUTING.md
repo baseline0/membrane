@@ -38,11 +38,11 @@ Always interact with the repository using `just` recipes rather than ad-hoc shel
 | Recipe | Description | Command Executed |
 |---|---|---|
 | `just install` | Synchronize virtual environment | `uv sync --frozen --dev` |
-| `just test` | Run fast unit test suite | `uv run pytest -m unit --tb=short -v` |
+| `just test` | Run unit and integration tests | `just test-unit test-integration` |
 | `just check` | Lint code and enforce Pyright ratchet | `uv run ruff check src tests && fleet ratchet --action check` |
 | `just fmt` | Auto-format and fix Python code | `ruff format` and `ruff check --fix` |
 | `just ci` | Full local gate validation | `just fmt-check && just check && just test` |
-| `just build-cec2017` | Compile local CEC2017 C shared library | `gcc -O2 -fPIC -shared ... -o libcec2017.so` |
+| `just build-cec2017` | Build the tracked CEC2017 stub; real library only with `CEC2017_SRC` | `gcc` from the tracked stub by default |
 | `just bench-example` | Run 10D benchmark demo on subset | `BENCH_OUT_DIR=scratch/bench uv run python -m benchmarks.run_example 3 5 10` |
 
 ---
@@ -68,7 +68,7 @@ Before opening a pull request or committing changes:
 
 1. **Format Code**: Run `just fmt` to ensure clean code formatting.
 2. **Lint & Type Check**: Run `just check` to verify zero Ruff linter errors and ensure Pyright type ratchet baseline is maintained.
-3. **Execute Unit Tests**: Run `just test` to verify all hermetic unit tests pass.
+3. **Execute Tests**: Run `just test` to verify the unit and integration gates pass.
 4. **Git Commit Discipline**:
    - Follow conventional commit messages (e.g. `feat(...)`, `fix(...)`, `docs(...)`).
    - **Rule COMMIT_NO_ATTRIBUTION**: Never append `Co-Authored-By` or AI attribution trailers to git commit messages.
