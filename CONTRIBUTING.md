@@ -51,7 +51,7 @@ Always interact with the repository using `just` recipes rather than ad-hoc shel
 
 The codebase is organized into modular packages with strict architectural separation:
 
-- **`src/malta`**: Core P-system simulation engines, multisets, rule execution semantics, JAX continuous engine, and quantum-inspired optimizers.
+- **`src/malta`**: Core P-system simulation engines, multisets, and rule execution semantics. The implemented v1 engine is `src/malta/psystem/` (see `docs/psystems/SPEC-v1.md`); `src/malta/jax_engine/` is an opt-in continuous/ODE relaxation sandbox, not v1 semantics and not part of the benchmark receipt path.
 - **`src/cyprus`**: Cyprus domain-specific language (DSL) grammar, lexer, AST, and parser.
 - **`src/benchmarks`**: CEC2017 benchmark suites, baseline comparison algorithms (GA, PSO), metrics collection, and reproducibility manifests.
 

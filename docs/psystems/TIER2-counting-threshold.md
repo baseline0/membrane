@@ -3,6 +3,14 @@
 Status: accepted (count-based decisions for Tier 2; the yes/no output cannot express "no" in v1, pinned by a test). Builds on `SPEC-v1.md`; no engine semantics change. The engine is `src/malta/psystem/engine.py`,
 the constructor is `src/malta/psystem/threshold.py`, the tests are `tests/unit/test_psystem_tier2_threshold.py`.
 
+> **Status scope.** "Accepted" here is the status of this count-based Tier 2 decision, pinned by
+> `tests/unit/test_psystem_tier2_threshold.py`. It builds on `docs/psystems/SPEC-v1.md:3`, whose own status is "draft
+> for review" (`docs/psystems/SPEC-v1.md:3`) and whose section 8 cases are the acceptance tests
+> (`tests/unit/test_psystem_conformance.py:1`); this document makes no engine semantics change. The v1 engine is
+> `src/malta/psystem/engine.py:1` and the constructor is `src/malta/psystem/threshold.py:1`. The JAX package
+> `src/malta/jax_engine/` is an opt-in continuous/ODE relaxation sandbox, not v1 semantics and not in the benchmark
+> receipt path.
+
 ## 1. Problem
 
 Decide whether the count of an input symbol meets a threshold: is `n >= k`, where `n` is the number of copies of the

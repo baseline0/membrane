@@ -78,6 +78,15 @@ Malta is being evolved into a **publication-quality research framework** for com
         └── test_comparison_pipeline.py
 ```
 
+> **Engine authority (the tree above is a conceptual overview, not the installed layout).** The implemented v1
+> P-system engine is `src/malta/psystem/` — `src/malta/psystem/__init__.py:1` ("P systems, v1") and
+> `src/malta/psystem/engine.py:1` ("Run a v1 P system"); its contract is `docs/psystems/SPEC-v1.md:1-4` and its
+> acceptance cases are implemented in `tests/unit/test_psystem_conformance.py:1`. The JAX code in
+> `src/malta/jax_engine/` (`src/malta/jax_engine/core.py:29`, `src/malta/jax_engine/continuous.py:9`) is an **opt-in
+> continuous/ODE relaxation sandbox**: it does not implement v1 discrete semantics and is not part of the benchmark
+> receipt path (`README.md` "Verification" checks `benchmarks.reproducibility_cli`, which never imports it). The
+> `malta/` path in the tree predates the `src/` layout; `src/malta/__init__.py:1-6` is the current package entry point.
+
 ---
 
 ## Execution Workflow (Benchmarking)

@@ -54,6 +54,11 @@ The **Malta framework** benchmarks P-systems against conventional ML optimizatio
 
 This is the same empirical evaluation approach used in production ML model selection and comparison studies. See `benchmarks/` for the harness and `docs/quantum/` for research applications.
 
+**Engine scope:** the implemented v1 semantics are in `src/malta/psystem/` (`src/malta/psystem/__init__.py:1`,
+`src/malta/psystem/engine.py:1`), specified by `docs/psystems/SPEC-v1.md`. `src/malta/jax_engine/` is an opt-in
+continuous/ODE relaxation sandbox (`src/malta/jax_engine/continuous.py:1`); it does not implement v1 discrete semantics
+and is not used by the benchmark receipt path below.
+
 ## Verification
 
 The commands below exist in this repo. None of them runs live or integration tests.

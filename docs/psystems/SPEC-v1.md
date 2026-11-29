@@ -3,6 +3,17 @@
 Status: draft for review. The conformance cases in section 8 are the acceptance tests. The engine is written after
 this spec is agreed, and it must pass those cases before anything else.
 
+> **Authority and status note.** This is the normative v1 spec; its status remains "draft for review"
+> (`docs/psystems/SPEC-v1.md:3`). Section 8's acceptance cases are implemented in
+> `tests/unit/test_psystem_conformance.py:1`, and the implemented v1 engine is `src/malta/psystem/`
+> (`src/malta/psystem/__init__.py:1`, `src/malta/psystem/engine.py:1`). The "accepted" status recorded in
+> `docs/psystems/TIER2-counting-threshold.md:3` belongs to that derived decision, which states that it "builds on
+> `SPEC-v1.md`" with "no engine semantics change" (`docs/psystems/TIER2-counting-threshold.md:3`) and is pinned by
+> `tests/unit/test_psystem_tier2_threshold.py`. The two labels describe different artifacts — the spec's review state
+> and a decision's state — so they are not in conflict; this note does not assert an acceptance decision for SPEC-v1
+> itself. `src/malta/jax_engine/` is an opt-in continuous/ODE relaxation sandbox, not v1 semantics and not in the
+> benchmark receipt path.
+
 ## 1. Scope
 
 v1 covers the basic transition model with symbol objects:
