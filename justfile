@@ -126,6 +126,19 @@ install:
 # Run full CI gate locally
 ci: fmt-check check test
 
+# Lean pilot: compile the Tier 2 counting-threshold proof and regenerate its claim audit (no CI change).
+lean-gauntlet:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    out=$(grep -rEn "\b(sorry|admit|native_decide|unsafe)\b" --include="*.lean" lean/Membrane lean/Membrane.lean 2>/dev/null || true)
+    if [ -n "$out" ]; then
+        echo "ERROR: forbidden proof tokens found in Lean sources:" >&2
+        echo "$out" >&2
+        exit 1
+    fi
+    uv run python scripts/lean_audit.py --claims lean/claims.yaml --project lean --output lean/evidence/lean/audit.json
+    echo "Lean gauntlet: proof compiled and audit regenerated at lean/evidence/lean/audit.json"
+
 # Unit tests only (what CI and the pre-push gate run). Builds the tracked CEC2017 stub first, so a fresh checkout
 # passes without a manual `just build-cec2017`; build-cec2017 fails clearly when gcc is unavailable.
 test-unit: build-cec2017

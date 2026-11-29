@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "project": "membrane",
+  "git_sha": "2a9d35dd66ab37634a7382d5bc130599a9d69b76",
+  "generated_at": "2026-11-29T04:03:52Z",
+  "build": {
+    "command": "lake build",
+    "exit_code": 0,
+    "log": "Build completed successfully (4 jobs).\n\n"
+  },
+  "declarations": [
+    {
+      "claim_id": "TIER2-COUNT-01",
+      "module": "Membrane.Tier2.CountingThreshold",
+      "name": "counting_threshold_decides",
+      "file": "lean/Membrane/Tier2/CountingThreshold.lean",
+      "kind": "theorem",
+      "exists": true,
+      "statement_binding": "exact",
+      "uses_sorry": false,
+      "uses_admit": false,
+      "uses_native_decide": false,
+      "uses_unsafe": false,
+      "axioms": [],
+      "axiom_allowlist": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "lean_file_sha256": "90aef18c223a20bf47a993de45b6fa06e28266bb59d7aae4eb55ea3b137c5526",
+      "lean_env": {
+        "command": "lake env lean Membrane/Tier2/CountingThreshold.lean",
+        "exit_code": 0,
+        "sorry_ax": false,
+        "status": "PASS",
+        "message": "`lake env lean Membrane/Tier2/CountingThreshold.lean` exit 0"
+      },
+      "axioms_external": {
+        "theorem": "Membrane.Tier2.CountingThreshold.counting_threshold_decides",
+        "axioms_reported": [
+          "propext"
+        ],
+        "allowlist": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "disallowed_axioms": [],
+        "exit_code": 0,
+        "status": "PASS",
+        "output": "'Membrane.Tier2.CountingThreshold.counting_threshold_decides' depends on axioms: [propext]\n\n",
+        "message": "axioms ['propext'] are within the allowlist"
+      },
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS",
+  "blockers": []
+}

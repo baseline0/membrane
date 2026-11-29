@@ -1,0 +1,2 @@
+# Lake build outputs are generated locally; only Lean sources and evidence are tracked.
+.lake/

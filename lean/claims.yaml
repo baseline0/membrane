@@ -1,0 +1,47 @@
+# Lean pilot claim binding for the accepted Tier 2 counting-threshold decision.
+# Conventions follow baseline0-content: schema v2, single-key evidence items.
+# Scope is one general Nat theorem only; empirical benchmark and quantum claims
+# are deliberately out of scope for this pilot.
+
+schema_version: 2
+project: membrane
+updated_at: "2026-11-28T00:00:00Z"
+updated_by: agent:membrane-lean-pilot
+source_spec:
+  file: docs/psystems/TIER2-counting-threshold.md
+  lines: "8-32,43-59"
+  status: accepted
+supporting_test: tests/unit/test_psystem_tier2_threshold.py
+
+claims:
+  - id: TIER2-COUNT-01
+    statement: "For k n : Nat with 0 < k, the count floor(n / k) is positive iff k <= n."
+    type: property
+    role: central
+    status: verified
+    verified_by: [lean, test]
+    scope:
+      system: membrane
+      configuration: "Tier 2 counting-threshold decision under output: count, threshold k >= 1"
+      environment: "local development; Lean 4.35.0 core (no Mathlib)"
+      as_of: "2026-11-28"
+    evidence:
+      - spec: "docs/psystems/TIER2-counting-threshold.md:8-32,43-59"
+      - test: "tests/unit/test_psystem_tier2_threshold.py"
+      - lean:
+          required: true
+          declarations:
+            - module: Membrane.Tier2.CountingThreshold
+              name: counting_threshold_decides
+              kind: theorem
+              file: lean/Membrane/Tier2/CountingThreshold.lean
+              statement_binding: exact
+              audit:
+                required: true
+                no_sorry: true
+                no_admit: true
+                no_unsafe: true
+                axiom_allowlist: [propext, Classical.choice, Quot.sound]
+    limitations:
+      - "statement_binding: exact is declarative only: the audit checks declaration presence/kind, forbidden-token absence, compilation, and axiom hygiene, not semantic equivalence with the prose spec."
+      - "No empirical benchmark or quantum claim is formalized by this pilot."
