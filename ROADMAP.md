@@ -5,38 +5,39 @@
 ## Contribution Workflow
 To claim an item for manual contribution or dispatch to an automated worker:
 1. Verify the item is in **Next Up** and has not been claimed.
-2. For agent execution: reference the repository and ID (e.g. `just nightshift-enqueue membrane mem-010`).
+2. For agent execution, create or reference a canonical WorkItem with the repository and roadmap ID (`fleet-ops work-item create ... --roadmap-id mem-...`); only the owner authorizes intake and dispatch.
 3. Ensure all tests in `tests/` pass and pre-commit checks pass before merging.
 
 ---
 
 ## 🟢 Active (In Progress)
 
-- [ ] **Technical Whitepaper Artifacts (pub-012)** <!-- id: mem-pub-012 -->
-  - **Scope:** `paper/`, `paper/build_paper.py`, `paper/formula_appendix_builder.py`
-  - **Context:** Technical whitepaper on membrane-inspired structures for governed agentic systems [roadmap: pub-012].
-  - **Acceptance Criteria:** `just paper-all` builds `paper.pdf`, presentation slides, and validated formula appendix with zero Typst compilation errors.
-  - **Complexity:** Medium
+- None. The former `pub-012` item is complete in `baseline0-content` (see Landed).
 
 ---
 
 ## 🟡 Next Up (Ready for Contribution)
 
-- [ ] **Tier 2 Counting-Threshold Spec Implementation** <!-- id: mem-tier2-spec -->
-  - **Scope:** `src/membrane/psystems/`, `tests/test_psystem_conformance.py`
-  - **Context:** Count-based decisions specification in `docs/psystems/`
-  - **Acceptance Criteria:** Implement deterministic threshold counting rules for P-system execution with 100% test coverage on boundary cases.
-  - **Complexity:** Medium (1-2 days)
+- None currently. New work enters through the canonical WorkItem store; the `mem-quantum-spike` spike is drafted as triage WorkItem `work-2ee47c30` and awaits owner authorization.
 
-- [ ] **CEC2017 Benchmark Evaluation Harness** <!-- id: mem-cec2017-eval -->
-  - **Scope:** `src/membrane/benchmarks/`, `docs/BENCHMARK_METRICS_FORMAT.md`
-  - **Acceptance Criteria:** Execute bound-constrained benchmark suite against baseline genetic algorithms; export JSON metrics adhering to `BENCHMARK_METRICS_FORMAT.md`.
-  - **Complexity:** Medium (2-3 days)
+---
 
-- [ ] **Community Contribution Guide and Documentation Polish** <!-- id: mem-docs-contrib -->
-  - **Scope:** `CONTRIBUTING.md`, `docs/tutorial.md`
-  - **Acceptance Criteria:** Provide end-to-end tutorial for defining membranes, rules, and catalysts, with runnable doctests.
-  - **Complexity:** Low (1 day)
+## ✅ Landed (verified on origin/main)
+
+- [x] **Technical Whitepaper Artifacts (pub-012)** <!-- id: mem-pub-012 -->
+  - **Where it landed:** `baseline0-content/papers/qips-optimization/` (`build_paper.py`, `presentation.typ`, `generated/formula_index_*.typ`); WorkItem `work-c05984e9fcce` is `merged`.
+  - The old `paper/` scope and `just paper-all` recipe do not exist in this repository.
+
+- [x] **Tier 2 Counting-Threshold Spec Implementation** <!-- id: mem-tier2-spec -->
+  - `5f1cf3c` accepted `docs/psystems/TIER2-counting-threshold.md`; `b828b71` added `src/malta/psystem/threshold.py` and boundary tests in `tests/unit/test_psystem_tier2_threshold.py`.
+
+- [x] **CEC2017 Benchmark Evaluation Harness** <!-- id: mem-cec2017-eval -->
+  - `9684b05` landed evaluation documentation and parity receipts (`docs/benchmarks/PARITY.md`); the export format is `docs/BENCHMARK_METRICS_FORMAT.md`.
+  - The receipt is citable for the parity check only; the GA anomaly remains deferred under WorkItem `work-e2514bd40f2f`.
+
+- [x] **Community Contribution Guide and Documentation Polish** <!-- id: mem-docs-contrib -->
+  - `5e7c367` landed `CONTRIBUTING.md`, executable tutorial doctests (`tests/unit/test_tutorial_doctest.py`), and gate wiring.
+  - WorkItem `work-910f3041e184` reconciled against verified `origin/main` commit `9684b05`.
 
 ---
 
@@ -46,9 +47,11 @@ To claim an item for manual contribution or dispatch to an automated worker:
   - **Scope:** Package metadata, release notes, and publication package
   - **Context:** Strategic open-source deliverable [roadmap: oss-001].
   - **Acceptance Criteria:** Conference presentation materials, verified benchmark datasets, and methodology blog compiled for public release.
+  - **Status:** Package, tutorial, and benchmark documentation have landed; the public-release methodology blog is not yet evidenced.
   - **Complexity:** High (1 week)
 
 - [ ] **Quantum Membrane Hybrids Spikes** <!-- id: mem-quantum-spike -->
   - **Scope:** `docs/quantum/`
   - **Acceptance Criteria:** Formalize mathematical mappings between membrane transition states and quantum walk state vectors.
+  - **Status:** Triage WorkItem `work-2ee47c30` drafted with explicit outcome and criteria; not authorized or dispatched.
   - **Complexity:** Research Spike
