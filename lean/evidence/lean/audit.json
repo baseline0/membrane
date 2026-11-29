@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "project": "membrane",
-  "git_sha": "2a9d35dd66ab37634a7382d5bc130599a9d69b76",
-  "generated_at": "2026-11-29T04:03:52Z",
+  "git_sha": "49bdad22c97da76bbeb9da0cdcfb00f67f281e4e",
+  "generated_at": "2026-11-29T04:06:18Z",
   "build": {
     "command": "lake build",
     "exit_code": 0,
