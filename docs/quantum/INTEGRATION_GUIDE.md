@@ -17,7 +17,7 @@ This guide explains how to use the newly integrated research infrastructure for 
 ### 1. Run Your First Quantum P System Simulation
 
 ```bash
-cd /home/mark/projects/baseline0/membrane
+cd "$(git rev-parse --show-toplevel)"
 
 # Run the quantum simulator and log to Obsidian
 python -m malta.quantum_simulator ~/Obsidian\ Vault/Research/Quantum
@@ -285,7 +285,7 @@ Obsidian auto-creates wikilinks; use **Backlinks** pane to see connections.
 
 ### Add New Quantum Gate
 
-Edit `malta/quantum_simulator.py`:
+Edit `src/malta/quantum_simulator.py`:
 
 ```python
 class QuantumMembrane:
@@ -382,7 +382,7 @@ In your papers, use:
 
 **Solution:** Make sure you're in the project root directory:
 ```bash
-cd /home/mark/projects/baseline0/membrane
+cd "$(git rev-parse --show-toplevel)"
 python -m malta.quantum_simulator ~/Obsidian\ Vault
 ```
 
@@ -435,7 +435,7 @@ python -m malta.quantum_simulator ~/Obsidian\ Vault/Research/Quantum
 - [`research/open_problems.md`](./research/open_problems.md) — Frontier challenges
 - [`research/benchmarking_strategy.md`](./research/benchmarking_strategy.md) — Experimental methodology
 - [`../../ARCHITECTURE.md`](../../ARCHITECTURE.md) — Overall Malta project architecture
-- [`../../benchmarks/`](../../benchmarks/) — Benchmark harness + dataset loaders
+- [`../../src/benchmarks/`](../../src/benchmarks/) — Benchmark harness + dataset loaders
 
 ---
 

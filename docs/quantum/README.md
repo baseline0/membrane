@@ -37,11 +37,11 @@ Paper notes template: Publication material moved to baseline0-content/papers/qip
 ## 🔬 For Experimental Work (Running Simulations & Benchmarks)
 
 ### Quantum P System Simulator
-👉 Module: [`malta/quantum_simulator.py`](../../malta/quantum_simulator.py)
+👉 Module: [`malta/quantum_simulator.py`](../../src/malta/quantum_simulator.py)
 
 **Quick start:**
 ```bash
-cd /home/mark/projects/baseline0/membrane
+cd "$(git rev-parse --show-toplevel)"
 python -m malta.quantum_simulator ~/path/to/obsidian/vault
 ```
 
@@ -141,7 +141,7 @@ literatura_database.md (Papers + Benchmarks)
           ↓
     Open Problems → Pick One
           ↓
-    Implement Solution (malta/quantum_simulator.py)
+    Implement Solution (src/malta/quantum_simulator.py)
           ↓
     Run Experiments (benchmarking_strategy.md)
           ↓
@@ -168,7 +168,7 @@ literatura_database.md (Papers + Benchmarks)
 ### Workflow B: Simulation → Benchmarking → Report
 **Time:** 1–3 months per experiment
 **Output:** Publication-quality results + statistical analysis
-**Use:** [`quantum_simulator.py`](../../malta/quantum_simulator.py) + [`benchmarking_strategy.md`](./research/benchmarking_strategy.md)
+**Use:** [`quantum_simulator.py`](../../src/malta/quantum_simulator.py) + [`benchmarking_strategy.md`](./research/benchmarking_strategy.md)
 
 ### Workflow C: Open Problem → Implementation → Publication
 **Time:** 3–12 months per problem
@@ -209,7 +209,7 @@ open docs/quantum/research/literatura_database.md
 
 ### Step 2: Run Your First Simulation
 ```bash
-cd /home/mark/projects/baseline0/membrane
+cd "$(git rev-parse --show-toplevel)"
 mkdir -p ~/Obsidian\ Vault/Research/Quantum
 python -m malta.quantum_simulator ~/Obsidian\ Vault/Research/Quantum
 ```
