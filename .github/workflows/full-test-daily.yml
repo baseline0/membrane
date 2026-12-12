@@ -1,0 +1,29 @@
+# Full daily test suite. Not a PR gate.
+name: Full Tests (Daily)
+on:
+  schedule:
+    - cron: "45 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: full-test-daily
+  cancel-in-progress: false
+jobs:
+  test-full:
+    name: Full Tests
+    runs-on: [self-hosted, fleet-ci]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Configure git for private fleet-base dependency
+        run: git config --global url."https://x-access-token:${{ secrets.FLEET_READ_TOKEN }}@github.com/baseline0/".insteadOf "https://github.com/baseline0/"
+      - uses: astral-sh/setup-uv@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: uv sync --dev
+      - name: Run full test suite
+        run: uv run pytest tests/ -q
