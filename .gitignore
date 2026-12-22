@@ -58,3 +58,6 @@ src/cyprus/benchmarks/c_src/cec2017/input_data/
 
 # Stray image copies: binaries are not versioned here (the docs images are)
 /udo.png
+.env
+.env.*
+!.env.example
