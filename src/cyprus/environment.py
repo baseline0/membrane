@@ -1,3 +1,12 @@
+"""Cyprus environment: a container of particles, rules and nested membranes.
+
+## Specification Map
+
+| Rule | Authority | Enforcement |
+|------|-----------|-------------|
+| Every Environment owns its contents, membranes and rules; defaults are never shared between instances | `Environment.__init__` | `tests/unit/test_environment_isolation.py` |
+"""
+
 from random import shuffle
 
 from cyprus.base import get_base, log_info
@@ -13,14 +22,21 @@ class Environment:
     An environment - a container object for rules and particles
     """
 
-    def __init__(self, name=None, parent=None, contents: list = [], membranes: list = [], rules: list = []) -> None:
+    def __init__(
+        self,
+        name=None,
+        parent=None,
+        contents: list | None = None,
+        membranes: list | None = None,
+        rules: list | None = None,
+    ) -> None:
 
         self.name = name
         self.parent = parent
-        self.contents = contents
-        self.membranes = membranes
+        self.contents = [] if contents is None else contents
+        self.membranes = [] if membranes is None else membranes
         self.staging_area = []
-        self.rules = rules
+        self.rules = [] if rules is None else rules
         self.ruleranks = {}
 
         self.setparents()

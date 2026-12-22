@@ -1,3 +1,12 @@
+"""Cyprus program builder: turns a parsed tree into environments and runs the clock.
+
+## Specification Map
+
+| Rule | Authority | Enforcement |
+|------|-----------|-------------|
+| A statement the builder does not recognise is an error, never silently dropped | `SimulationProgram.execute_statement` | `tests/unit/test_program_statements.py` |
+"""
+
 import os
 import sys
 
@@ -117,10 +126,10 @@ class SimulationProgram:
                 self.set_priority(stmt)
                 return None
             else:
-                print(f"ERROR: {stmt}")
+                raise ValueError(f"ERROR: unknown statement token {x.type!r}: {stmt}")
 
         else:
-            print(f"ERROR: {stmt}")
+            raise ValueError(f"ERROR: unknown statement {stmt}")
 
     def build_particles(self, stmt: StatementGroup):
 

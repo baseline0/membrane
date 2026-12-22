@@ -1,6 +1,14 @@
-# a tool to create membranes for cyprus
+"""A tool to create membranes for cyprus.
+
+## Specification Map
+
+| Rule | Authority | Enforcement |
+|------|-----------|-------------|
+| Dot-to-PNG conversion renders the file it is given and raises when dot fails | `convert_dot_to_png` | `tests/unit/test_generator_dot.py` |
+"""
 
 import json
+import subprocess
 from io import FileIO
 from string import ascii_lowercase
 from typing import TextIO
@@ -229,10 +237,10 @@ class Generator:
             fp.write("}")
 
 
-def convert_dot_to_png(fname: str):
-    import os
-
-    os.system("dot -Tpng generated.dot -o generated.png")
+def convert_dot_to_png(fname: str) -> None:
+    """Render a dot file to a PNG next to it. Raises CalledProcessError when dot fails."""
+    output = fname[:-4] + ".png" if fname.endswith(".dot") else fname + ".png"
+    subprocess.run(["dot", "-Tpng", fname, "-o", output], check=True)
 
 
 # ---------------
