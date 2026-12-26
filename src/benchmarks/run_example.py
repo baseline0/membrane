@@ -1,15 +1,14 @@
 """Example: Run benchmarks on CEC2017 functions with GA and PSO."""
 
 import json
-import os
 import sys
-from pathlib import Path
 
 from benchmarks.artifact_sidecar import write_sidecar
 from benchmarks.baselines.ga import GeneticAlgorithm
 from benchmarks.baselines.pso import ParticleSwarmOptimizer
 from benchmarks.harness import BenchmarkHarness
 from benchmarks.reproducibility import RUN_CSV_NAME, RUN_PARAMS_NAME
+from benchmarks.settings import load_settings
 from benchmarks.suites.cec2017 import CEC2017Suite
 
 
@@ -59,7 +58,7 @@ def main(n_seeds: int = 3, n_functions: int = 5, dimension: int = 10):
     df = pd.DataFrame(results)
     print(df.to_string(index=False))
 
-    out_dir = Path(os.environ.get("BENCH_OUT_DIR", "."))
+    out_dir = load_settings().bench_out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     out_csv = out_dir / RUN_CSV_NAME
     harness.export_csv(df, str(out_csv))
